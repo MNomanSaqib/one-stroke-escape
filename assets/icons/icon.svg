@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="55%" stop-color="#091026"/>
+      <stop offset="100%" stop-color="#040712"/>
+    </radialGradient>
+    <radialGradient id="auraCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="strokeGrad" x1="110" y1="380" x2="400" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10f0a0"/>
+      <stop offset="38%" stop-color="#00e5ff"/>
+      <stop offset="72%" stop-color="#4f8cff"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11" result="b1"/>
+      <feGaussianBlur stdDeviation="4" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded dark navy background -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="160" cy="360" r="150" fill="url(#auraCyan)"/>
+  <circle cx="370" cy="148" r="150" fill="url(#auraPurple)"/>
+
+  <!-- Subtle inner border -->
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Subtle background grid hints -->
+  <g stroke="#38bdf8" stroke-opacity="0.10" stroke-width="3">
+    <line x1="128" y1="140" x2="384" y2="140"/>
+    <line x1="128" y1="256" x2="384" y2="256"/>
+    <line x1="128" y1="372" x2="384" y2="372"/>
+    <line x1="128" y1="140" x2="128" y2="372"/>
+    <line x1="256" y1="140" x2="256" y2="372"/>
+    <line x1="384" y1="140" x2="384" y2="372"/>
+  </g>
+
+  <!-- Faint unvisited edge connections -->
+  <g stroke="#4f6d9a" stroke-opacity="0.32" stroke-width="12" stroke-linecap="round">
+    <line x1="128" y1="256" x2="256" y2="372"/>
+    <line x1="256" y1="140" x2="384" y2="256"/>
+  </g>
+
+  <!-- Glowing continuous one-stroke path -->
+  <path d="M 128 372 L 128 256 L 256 256 L 256 372 L 384 372 L 384 256 L 256 140 L 128 140 L 384 140"
+        fill="none" stroke="url(#strokeGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="0.22"/>
+  <path d="M 128 372 L 128 256 L 128 140 L 256 140 L 256 256 L 256 372 L 384 372 L 384 256 L 384 140"
+        fill="none" stroke="url(#strokeGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M 128 372 L 128 256 L 128 140 L 256 140 L 256 256 L 256 372 L 384 372 L 384 256 L 384 140"
+        fill="none" stroke="#e0faff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+
+  <!-- Regular nodes -->
+  <g filter="url(#softGlow)">
+    <circle cx="128" cy="256" r="22" fill="#07132b" stroke="#00e5ff" stroke-width="7"/>
+    <circle cx="128" cy="140" r="22" fill="#07132b" stroke="#22d3ee" stroke-width="7"/>
+    <circle cx="256" cy="140" r="22" fill="#07132b" stroke="#38bdf8" stroke-width="7"/>
+    <circle cx="256" cy="256" r="26" fill="#170e33" stroke="#a855f7" stroke-width="7"/>
+    <circle cx="256" cy="256" r="10" fill="#d8b4fe"/>
+    <circle cx="256" cy="372" r="22" fill="#07132b" stroke="#60a5fa" stroke-width="7"/>
+    <circle cx="384" cy="372" r="22" fill="#07132b" stroke="#818cf8" stroke-width="7"/>
+    <circle cx="384" cy="256" r="22" fill="#07132b" stroke="#a855f7" stroke-width="7"/>
+  </g>
+
+  <!-- Start node (emerald neon) -->
+  <g filter="url(#softGlow)">
+    <circle cx="128" cy="372" r="32" fill="#052320" stroke="#10f0a0" stroke-width="8"/>
+    <circle cx="128" cy="372" r="12" fill="#6ee7b7"/>
+  </g>
+
+  <!-- End node (magenta/purple target) -->
+  <g filter="url(#softGlow)">
+    <circle cx="384" cy="140" r="34" fill="#1e0b36" stroke="#c084fc" stroke-width="8"/>
+    <circle cx="384" cy="140" r="17" fill="none" stroke="#f5d0fe" stroke-width="4"/>
+    <circle cx="384" cy="140" r="7" fill="#ffffff"/>
+  </g>
+</svg>

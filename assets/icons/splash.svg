@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <linearGradient id="splashStroke" x1="50" y1="270" x2="310" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10f0a0"/>
+      <stop offset="45%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <filter id="sGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="180" cy="180" r="145" fill="none" stroke="#00e5ff" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <circle cx="180" cy="180" r="118" fill="none" stroke="#a855f7" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M 85 245 L 85 115 L 180 115 L 180 245 L 275 245 L 275 115"
+        fill="none" stroke="url(#splashStroke)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#sGlow)"/>
+  <path d="M 85 245 L 85 115 L 180 115 L 180 245 L 275 245 L 275 115"
+        fill="none" stroke="#e6fbff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <circle cx="85" cy="245" r="20" fill="#06221c" stroke="#10f0a0" stroke-width="5" filter="url(#sGlow)"/>
+  <circle cx="85" cy="245" r="7" fill="#a7f3d0"/>
+  <circle cx="85" cy="115" r="13" fill="#08142c" stroke="#00e5ff" stroke-width="4.5"/>
+  <circle cx="180" cy="115" r="13" fill="#08142c" stroke="#22d3ee" stroke-width="4.5"/>
+  <circle cx="180" cy="180" r="16" fill="#1b0f35" stroke="#a855f7" stroke-width="4.5" filter="url(#sGlow)"/>
+  <circle cx="180" cy="180" r="6" fill="#e9d5ff"/>
+  <circle cx="180" cy="245" r="13" fill="#08142c" stroke="#60a5fa" stroke-width="4.5"/>
+  <circle cx="275" cy="245" r="13" fill="#08142c" stroke="#818cf8" stroke-width="4.5"/>
+  <circle cx="275" cy="115" r="22" fill="#1d0b36" stroke="#c084fc" stroke-width="5" filter="url(#sGlow)"/>
+  <circle cx="275" cy="115" r="10" fill="none" stroke="#f5d0fe" stroke-width="2.5"/>
+  <circle cx="275" cy="115" r="4" fill="#ffffff"/>
+</svg>

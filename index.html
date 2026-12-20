@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#070d1f">
+  <meta name="background-color" content="#040712">
+  <meta name="description" content="ONE STROKE ESCAPE — One Line. One Chance. Think Before You Draw. Offline logic puzzle game.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="One Stroke">
+  <title>ONE STROKE ESCAPE</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <!-- Layered Neon Background -->
+  <div class="bg-auras" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen" role="status" aria-label="Loading One Stroke Escape">
+    <img class="splash-graphic" src="./assets/icons/splash.svg" alt="" width="170" height="170">
+    <div class="splash-title">One Stroke Escape</div>
+    <div class="splash-loader"><span></span></div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <main id="app">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen home-screen active" aria-label="Home">
+      <div class="home-top">
+        <button class="icon-btn" id="btn-home-sound" aria-label="Toggle Sound">
+          <svg class="ico" viewBox="0 0 24 24" id="ico-home-sound">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M19 5a9.5 9.5 0 0 1 0 14"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-home-ach" aria-label="Achievements">
+          <svg class="ico" viewBox="0 0 24 24">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="home-hero">
+        <!-- Original Inline SVG Logo Mark -->
+        <svg class="home-logo-mark" viewBox="0 0 160 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="20" y1="130" x2="140" y2="25" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#10f0a0"/>
+              <stop offset="42%" stop-color="#00e5ff"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+            <filter id="logoGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge>
+                <feMergeNode in="b"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x="8" y="8" width="144" height="144" rx="34" fill="rgba(8,18,42,0.82)" stroke="url(#logoGrad)" stroke-opacity="0.55" stroke-width="2"/>
+          <g stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5">
+            <line x1="40" y1="42" x2="120" y2="42"/>
+            <line x1="40" y1="80" x2="120" y2="80"/>
+            <line x1="40" y1="118" x2="120" y2="118"/>
+            <line x1="40" y1="42" x2="40" y2="118"/>
+            <line x1="80" y1="42" x2="80" y2="118"/>
+            <line x1="120" y1="42" x2="120" y2="118"/>
+          </g>
+          <path d="M 40 118 L 40 42 L 80 42 L 80 118 L 120 118 L 120 42" fill="none" stroke="url(#logoGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#logoGlow)"/>
+          <path d="M 40 118 L 40 42 L 80 42 L 80 118 L 120 118 L 120 42" fill="none" stroke="#e8fcff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+          <circle cx="40" cy="118" r="10" fill="#06221c" stroke="#10f0a0" stroke-width="3"/>
+          <circle cx="40" cy="118" r="3.8" fill="#6ee7b7"/>
+          <circle cx="40" cy="42" r="6.5" fill="#07152e" stroke="#00e5ff" stroke-width="2.5"/>
+          <circle cx="80" cy="42" r="6.5" fill="#07152e" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="80" cy="80" r="8" fill="#1c0f38" stroke="#a855f7" stroke-width="2.5"/>
+          <circle cx="80" cy="80" r="3" fill="#e9d5ff"/>
+          <circle cx="80" cy="118" r="6.5" fill="#07152e" stroke="#60a5fa" stroke-width="2.5"/>
+          <circle cx="120" cy="118" r="6.5" fill="#07152e" stroke="#818cf8" stroke-width="2.5"/>
+          <circle cx="120" cy="42" r="11" fill="#1d0b36" stroke="#c084fc" stroke-width="3"/>
+          <circle cx="120" cy="42" r="4.5" fill="none" stroke="#f5d0fe" stroke-width="1.6"/>
+          <circle cx="120" cy="42" r="1.8" fill="#fff"/>
+        </svg>
+
+        <h1 class="home-title">One Stroke<span class="accent-row">Escape</span></h1>
+        <p class="home-tagline">One Line. One Chance. <strong>Think Before You Draw.</strong></p>
+
+        <div class="home-actions">
+          <button class="btn-play" id="btn-play">
+            <svg class="ico ico-fill" viewBox="0 0 24 24" style="width:22px;height:22px;">
+              <path d="M6 4.75a1 1 0 0 1 1.52-.85l11.6 7.25a1 1 0 0 1 0 1.7l-11.6 7.25A1 1 0 0 1 6 19.25V4.75Z"/>
+            </svg>
+            <span id="btn-play-label">Play</span>
+          </button>
+
+          <button class="btn-menu" id="btn-levels">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Levels
+          </button>
+
+          <button class="btn-menu daily-btn" id="btn-daily">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Daily Challenge
+            <span class="badge-pill" id="home-daily-badge">NEW</span>
+          </button>
+
+          <div class="home-row-2">
+            <button class="btn-menu" id="btn-howto">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              How To Play
+            </button>
+            <button class="btn-menu" id="btn-settings">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="home-progress-wrap">
+          <div class="home-progress-meta">
+            <span id="home-world-name">World 1 · Beginner</span>
+            <strong id="home-completed-text">0 / 300</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="home-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="home-stats">
+          <div class="stat-pill">
+            <div class="stat-pill-top">
+              <svg class="ico-fill" viewBox="0 0 24 24" style="color:var(--amber);"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/></svg>
+              <span id="home-stat-stars">0</span>
+            </div>
+            <span class="stat-pill-label">Stars</span>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-top">
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--cyan);"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2Z"/></svg>
+              <span id="home-stat-hints">5</span>
+            </div>
+            <span class="stat-pill-label">Hints</span>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-top">
+              <svg class="ico" viewBox="0 0 24 24" style="color:var(--purple);"><path d="M12 2l2.6 5.5 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 8.4l6-.9L12 2Z"/></svg>
+              <span id="home-stat-best">L1</span>
+            </div>
+            <span class="stat-pill-label" id="home-stat-best-lbl">Highest</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECT SCREEN ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Select">
+      <div class="top-bar">
+        <button class="icon-btn" data-back="home" aria-label="Back to Home">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="top-bar-title">
+          Level Select
+          <span class="top-bar-sub" id="levels-total-sub">0 / 300 Completed</span>
+        </div>
+        <button class="icon-btn" id="btn-levels-ach" aria-label="Achievements">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/></svg>
+        </button>
+      </div>
+
+      <div class="world-tabs" id="world-tabs" role="tablist"></div>
+
+      <div class="scroll-body">
+        <div class="world-banner" id="world-banner">
+          <div class="world-banner-info">
+            <h3 id="world-banner-title">World 1: Beginner</h3>
+            <p id="world-banner-desc">Small grids and core one-stroke mastery.</p>
+          </div>
+          <div class="world-banner-count">
+            <span id="world-banner-progress" style="font-size:1rem;color:var(--cyan);">0/20</span>
+            <span>SOLVED</span>
+          </div>
+        </div>
+        <div class="level-grid" id="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay">
+      <div class="top-bar">
+        <button class="icon-btn" id="btn-game-home" aria-label="Home">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        </button>
+        <div class="top-bar-title">
+          <span id="game-level-title">Level 01</span>
+          <span class="top-bar-sub" id="game-world-sub">Beginner · 2×2</span>
+        </div>
+        <button class="icon-btn" id="btn-game-pause" aria-label="Pause">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+      </div>
+
+      <div class="game-progress-header">
+        <div class="node-progress-bar">
+          <span>NODES</span>
+          <strong id="hud-nodes">1 / 4</strong>
+        </div>
+        <div class="hud-pill" id="hud-timer-pill">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span id="hud-timer">00:00</span>
+        </div>
+        <div class="hud-pill checkpoint-pill hidden" id="hud-cp-pill">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>
+          <span id="hud-cp">0/1</span>
+        </div>
+      </div>
+
+      <div class="mechanic-banner hidden" id="mechanic-banner"></div>
+
+      <div class="board-wrap" id="board-wrap">
+        <svg id="puzzle-svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-label="Puzzle board"></svg>
+        <div class="board-status-hint" id="board-status-hint">Drag from the green node to visit every dot</div>
+      </div>
+
+      <div class="game-controls">
+        <button class="ctrl-btn" id="btn-undo" aria-label="Undo last move" disabled>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          <span>Undo</span>
+        </button>
+        <button class="ctrl-btn" id="btn-reset" aria-label="Reset puzzle">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+        <button class="ctrl-btn hint-btn" id="btn-hint" aria-label="Show hint">
+          <span class="hint-badge" id="hud-hint-count">5</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2Z"/></svg>
+          <span>Hint</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== DAILY CHALLENGE SCREEN ==================== -->
+    <section id="screen-daily" class="screen" aria-label="Daily Challenge">
+      <div class="top-bar">
+        <button class="icon-btn" data-back="home" aria-label="Back">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="top-bar-title">Daily Challenge</div>
+        <div style="width:42px"></div>
+      </div>
+
+      <div class="scroll-body">
+        <div class="daily-hero-card">
+          <div class="daily-date-chip">
+            <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="daily-date-label">TODAY</span>
+          </div>
+          <h2 id="daily-title">One-Stroke Special</h2>
+          <p id="daily-subtitle">A unique offline puzzle seeded from your local date. Same puzzle all day long.</p>
+          <button class="btn-play" id="btn-daily-play">
+            <svg class="ico ico-fill" viewBox="0 0 24 24" style="width:20px;height:20px;"><path d="M6 4.75a1 1 0 0 1 1.52-.85l11.6 7.25a1 1 0 0 1 0 1.7l-11.6 7.25A1 1 0 0 1 6 19.25V4.75Z"/></svg>
+            <span id="btn-daily-play-label">Start Challenge</span>
+          </button>
+        </div>
+
+        <div class="daily-stats-grid">
+          <div class="info-card">
+            <div class="val" id="daily-difficulty">Medium</div>
+            <div class="lbl">Difficulty</div>
+          </div>
+          <div class="info-card">
+            <div class="val" id="daily-status">Unplayed</div>
+            <div class="lbl">Today's Status</div>
+          </div>
+          <div class="info-card">
+            <div class="val" id="daily-best-time">--:--</div>
+            <div class="lbl">Best Time</div>
+          </div>
+          <div class="info-card">
+            <div class="val" id="daily-streak">0 days</div>
+            <div class="lbl">Current Streak</div>
+          </div>
+        </div>
+
+        <div class="daily-rules-list">
+          <h3>Daily Rewards</h3>
+          <div class="daily-rule-item"><span class="dot"></span><span>Earn <strong>+2 Hint Credits</strong> on your first clear each day.</span></div>
+          <div class="daily-rule-item"><span class="dot" style="background:var(--cyan);"></span><span>Play consecutive days to build your local streak.</span></div>
+          <div class="daily-rule-item"><span class="dot" style="background:var(--emerald);"></span><span>100% offline — zero server clock or internet required.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY / TUTORIAL ==================== -->
+    <section id="screen-howto" class="screen" aria-label="How To Play">
+      <div class="top-bar">
+        <button class="icon-btn" data-back="home" aria-label="Back">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="top-bar-title">How To Play</div>
+        <button class="btn-link" id="btn-tutorial-skip">Skip</button>
+      </div>
+
+      <div class="scroll-body">
+        <div class="tutorial-card">
+          <div class="tutorial-step-dots" id="tutorial-dots">
+            <span class="active"></span><span></span><span></span>
+          </div>
+          <h3 id="tutorial-step-title" style="font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--cyan);">Step 1: Draw One Line</h3>
+          <div class="tutorial-board-box">
+            <svg id="tutorial-svg" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <p class="tutorial-msg" id="tutorial-msg">Start at the green node and drag through every dot to reach the purple target.</p>
+          <div class="tutorial-actions">
+            <button class="btn-action ghost" id="btn-tut-reset" style="height:42px;font-size:0.78rem;">Reset</button>
+            <button class="btn-action primary" id="btn-tut-next" style="height:42px;font-size:0.78rem;">Next Step</button>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin:6px 0 10px;">Element Guide</h3>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#05261f;border:2.5px solid #10f0a0;"></div>
+            <div><strong>Start</strong>Begin stroke here</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#1f0c3a;border:2.5px solid #c084fc;"></div>
+            <div><strong>Target</strong>Finish after all dots</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#1b0f38;border:2.5px solid #a855f7;color:#f3e8ff;">1</div>
+            <div><strong>Checkpoint</strong>Visit in order (1, 2, 3)</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#2b0b18;border:2px dashed #ff4d6d;color:#ff4d6d;">×</div>
+            <div><strong>Blocked</strong>Cannot cross edge</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#091e3a;border:2px solid #38bdf8;color:#7dd3fc;">›</div>
+            <div><strong>One-Way</strong>Arrow direction only</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#290d3a;border:2.5px solid #d946ef;color:#f5d0fe;">◎</div>
+            <div><strong>Portal</strong>Warps to its pair</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#2d1a08;border:2px solid #f97316;color:#fdba74;">⚿</div>
+            <div><strong>Color Gate</strong>Opens after checkpoint</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background:#2c2208;border:2px dashed #fbbf24;color:#fde68a;">!</div>
+            <div><strong>Fragile</strong>Cross before limit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS SCREEN ==================== -->
+    <section id="screen-achievements" class="screen" aria-label="Achievements">
+      <div class="top-bar">
+        <button class="icon-btn" data-back="home" aria-label="Back">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="top-bar-title">
+          Achievements
+          <span class="top-bar-sub" id="ach-count-sub">0 / 10 Unlocked</span>
+        </div>
+        <div style="width:42px"></div>
+      </div>
+      <div class="scroll-body">
+        <div class="ach-list" id="ach-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="top-bar">
+        <button class="icon-btn" data-back="home" aria-label="Back">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="top-bar-title">Settings</div>
+        <div style="width:42px"></div>
+      </div>
+
+      <div class="scroll-body">
+        <div class="settings-group">
+          <div class="settings-group-title">Audio &amp; Haptics</div>
+          <div class="setting-row">
+            <div class="setting-info"><strong>Sound Effects</strong><span>Synthesized tones for clicks &amp; moves</span></div>
+            <button class="switch on" id="toggle-sound" role="switch" aria-checked="true" aria-label="Sound Effects"></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><strong>Ambient Music</strong><span>Soft procedural electronic pad</span></div>
+            <button class="switch" id="toggle-music" role="switch" aria-checked="false" aria-label="Ambient Music"></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><strong>Vibration</strong><span>Tactile feedback on Android devices</span></div>
+            <button class="switch on" id="toggle-vibration" role="switch" aria-checked="true" aria-label="Vibration"></button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Controls &amp; Accessibility</div>
+          <div class="setting-row">
+            <div class="setting-info"><strong>Button Layout</strong><span>Swap Undo / Hint side</span></div>
+            <div class="segmented" role="group" aria-label="Handedness">
+              <button id="hand-left" data-hand="left">Left</button>
+              <button id="hand-right" data-hand="right" class="active">Right</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><strong>Reduced Animations</strong><span>Minimize pulses &amp; particles</span></div>
+            <button class="switch" id="toggle-reduced" role="switch" aria-checked="false" aria-label="Reduced Animations"></button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Data &amp; Info</div>
+          <button class="setting-row setting-row-clickable" id="btn-open-privacy">
+            <div class="setting-info"><strong>Privacy Policy</strong><span>100% offline — zero tracking</span></div>
+            <svg class="ico" viewBox="0 0 24 24" style="color:var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="setting-row setting-row-clickable" id="btn-open-about">
+            <div class="setting-info"><strong>About One Stroke Escape</strong><span>Version 1.0.0 · Local PWA Build</span></div>
+            <svg class="ico" viewBox="0 0 24 24" style="color:var(--text-muted);"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="setting-row setting-row-clickable" id="btn-reset-progress">
+            <div class="setting-info danger"><strong>Reset Game Progress</strong><span>Clear all stars, streaks &amp; levels</span></div>
+            <svg class="ico" viewBox="0 0 24 24" style="color:var(--danger);"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          </button>
+        </div>
+
+        <div class="settings-group hidden" id="settings-diagnostics-group">
+          <div class="settings-group-title">Diagnostics (Developer)</div>
+          <button class="setting-row setting-row-clickable" id="btn-run-selftest">
+            <div class="setting-info"><strong>Verify All 300 Puzzles</strong><span>Run solver &amp; rule integrity suite</span></div>
+            <svg class="ico" viewBox="0 0 24 24" style="color:var(--cyan);"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </button>
+          <div id="debug-output-wrap" class="hidden" style="padding:0 14px 14px;">
+            <pre class="debug-output" id="debug-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Level Complete Modal -->
+  <div class="modal-backdrop" id="modal-victory" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="modal-card">
+      <h2 class="modal-title victory" id="victory-title">Level Completed!</h2>
+      <p class="modal-sub" id="victory-sub">Brilliant stroke!</p>
+
+      <div class="victory-stars" id="victory-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/></svg>
+      </div>
+
+      <div class="victory-reward hidden" id="victory-reward">+1 Hint Credit Earned!</div>
+
+      <div class="victory-stats">
+        <div class="v-stat"><strong id="v-time">00:08</strong><span>Time</span></div>
+        <div class="v-stat"><strong id="v-moves">5</strong><span>Moves</span></div>
+        <div class="v-stat"><strong id="v-hints">0</strong><span>Hints</span></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-action primary" id="btn-victory-next">Next Level</button>
+        <button class="btn-action amber" id="btn-victory-replay">Replay</button>
+        <button class="btn-link" id="btn-victory-home">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div class="modal-backdrop" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="pause-title">Paused</h2>
+      <p class="modal-sub" id="pause-sub">Take a breath and plan your line.</p>
+      <div class="modal-actions">
+        <button class="btn-action primary" id="btn-pause-resume">Resume</button>
+        <button class="btn-action ghost" id="btn-pause-restart">Restart Level</button>
+        <button class="btn-action ghost" id="btn-pause-levels">Level Select</button>
+        <button class="btn-link" id="btn-pause-home">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Confirmation Modal -->
+  <div class="modal-backdrop" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="confirm-title">Confirm</h2>
+      <p class="modal-sub" id="confirm-msg">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn-action danger" id="btn-confirm-yes">Confirm</button>
+        <button class="btn-action ghost" id="btn-confirm-no">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal (Privacy / About / World Unlock) -->
+  <div class="modal-backdrop" id="modal-info" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="info-title">Info</h2>
+      <div class="modal-text" id="info-body"></div>
+      <div class="modal-actions">
+        <button class="btn-action primary" id="btn-info-close">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Scripts (strict modular order, offline-safe, zero CDN) -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/effects.js"></script>
+  <script src="./js/puzzle-validator.js"></script>
+  <script src="./js/puzzle-generator.js"></script>
+  <script src="./js/level-manager.js"></script>
+  <script src="./js/progression.js"></script>
+  <script src="./js/daily-challenge.js"></script>
+  <script src="./js/game-engine.js"></script>
+  <script src="./js/tutorial.js"></script>
+  <script src="./js/settings.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

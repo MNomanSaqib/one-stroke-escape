@@ -1,0 +1,22 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.swp
+.vscode/
+.idea/
+
+# Android signing secrets & build outputs (never commit!)
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem
+key.properties
+local.properties
+*.apk
+*.aab
+build/
+.gradle/
+node_modules/

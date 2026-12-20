@@ -1,0 +1,91 @@
+/* ==========================================================================
+   ONE STROKE ESCAPE — Responsive & Mobile Safe-Area Layout
+   Optimized for portrait phones (320px–480px), tablets, and desktop frames.
+   ========================================================================== */
+
+/* Very small phones (height <= 640px) */
+@media (max-height: 640px) {
+  .home-logo-mark {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 8px;
+  }
+  .home-tagline {
+    margin-top: 6px;
+    font-size: 0.78rem;
+  }
+  .home-actions {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .btn-play {
+    height: 52px;
+    font-size: 1.04rem;
+  }
+  .btn-menu {
+    height: 42px;
+    font-size: 0.82rem;
+  }
+  .home-progress-wrap {
+    margin-top: 10px;
+    padding: 8px 12px;
+  }
+  .home-stats {
+    margin-top: 8px;
+  }
+  .stat-pill {
+    padding: 6px;
+  }
+  .top-bar {
+    min-height: 48px;
+    padding: 8px 12px 4px;
+  }
+  .game-controls {
+    padding: 6px 14px 10px;
+  }
+  .ctrl-btn {
+    height: 46px;
+  }
+}
+
+/* Narrow phones (<= 350px) */
+@media (max-width: 350px) {
+  .level-grid {
+    gap: 7px;
+  }
+  .level-num {
+    font-size: 1.25rem;
+  }
+  .home-row-2 .btn-menu {
+    font-size: 0.7rem;
+  }
+  .legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop / Tablet framing */
+@media (min-width: 540px) {
+  body {
+    background-color: #02050d;
+  }
+  #app {
+    border-left: 1px solid rgba(56, 189, 248, 0.14);
+    border-right: 1px solid rgba(56, 189, 248, 0.14);
+    box-shadow: 0 0 80px rgba(0, 120, 255, 0.12);
+    background: rgba(4, 8, 22, 0.32);
+  }
+  .screen {
+    border-radius: 0;
+  }
+}
+
+/* Landscape short viewport guard */
+@media (orientation: landscape) and (max-height: 500px) {
+  .board-wrap {
+    padding: 4px 20px;
+  }
+  .home-logo-mark {
+    display: none;
+  }
+}

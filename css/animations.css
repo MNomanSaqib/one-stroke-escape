@@ -1,0 +1,112 @@
+/* ==========================================================================
+   ONE STROKE ESCAPE — Animations & Motion System
+   Respects both prefers-reduced-motion and in-app Reduced Animations mode.
+   ========================================================================== */
+
+@keyframes shimmer {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes nodeHaloPulse {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.22); opacity: 0.25; }
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.32); opacity: 0.35; }
+}
+
+@keyframes undoPrompt {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 77, 109, 0.2); }
+  50% { box-shadow: 0 0 18px rgba(255, 77, 109, 0.65); }
+}
+
+@keyframes boardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: boardShake 0.34s ease;
+}
+
+@keyframes starPop {
+  0% { transform: scale(0) rotate(-28deg); opacity: 0; }
+  65% { transform: scale(1.24) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.star-pop {
+  animation: starPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.star-pop:nth-child(2) { animation-delay: 0.14s; }
+.star-pop:nth-child(3) { animation-delay: 0.28s; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-14px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-10px) scale(0.94); }
+}
+
+@keyframes splashFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes splashLoad {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -28; }
+}
+
+.edge-portal-link {
+  animation: dashFlow 2.2s linear infinite;
+}
+
+@keyframes victoryStrokeGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.72; }
+}
+
+.stroke-victory .stroke-glow-outer {
+  animation: victoryStrokeGlow 0.9s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.home-logo-mark {
+  animation: logoFloat 4.2s ease-in-out infinite;
+}
+
+/* Reduced animations mode (in-app setting & OS accessibility) */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.08s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.08s !important;
+  }
+}
