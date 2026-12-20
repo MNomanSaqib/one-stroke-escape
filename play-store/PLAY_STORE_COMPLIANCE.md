@@ -110,7 +110,7 @@ See [AndroidManifest.xml](../android/AndroidManifest.xml):
 ## 5. Final Pre-Submission Checklist
 
 - [ ] Verify `mnomansaqibgaming144@gmail.com` is an active, monitored inbox before publishing to Google Play.
-- [ ] Replace `com.example.onestrokeescape` in `android/AndroidManifest.xml` and `android/assetlinks.json.template` with your real unique package name.
+- [x] Package name set to `com.tapandcodesolutions.onestrokeescape` in `android/AndroidManifest.xml` and `.well-known/assetlinks.json`.
 - [ ] Generate and securely back up your release signing keystore (`.jks`) and build a signed `.aab` bundle (`targetSdkVersion` 35+).
 - [ ] Upload `play-store/icon-playstore-512.png` (512×512 opaque PNG) and `play-store/feature-graphic-1024x500.png` (1024×500 opaque PNG).
 - [ ] Capture 4–8 portrait phone screenshots from the live Android build (Home, Level Select, Gameplay, Checkpoint/Portal level, Level Complete).

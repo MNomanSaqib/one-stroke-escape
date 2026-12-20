@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tapandcodesolutions.onestrokeescape",
+      "sha256_cert_fingerprints": [
+        "F2:86:D6:4A:ED:1A:A8:C4:69:0A:82:E3:5B:CE:3A:49:70:01:91:28:1A:BA:81:19:29:BA:B7:E7:91:5C:6B:CD"
+      ]
+    }
+  }
+]
