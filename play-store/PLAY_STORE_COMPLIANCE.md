@@ -69,7 +69,7 @@ See [AndroidManifest.xml](../android/AndroidManifest.xml):
 - News, COVID-19, Government, Financial, Health → **No / Not applicable**.
 
 ### H. Privacy Policy URL
-1. Confirm `tapandcodes@solutions.com` in [privacy-policy.html](../privacy-policy.html) is a working inbox you monitor.
+1. Confirm `mnomansaqibgaming144@gmail.com` in [privacy-policy.html](../privacy-policy.html) is a working inbox you monitor.
 2. Enable GitHub Pages on `https://github.com/MNomanSaqib/one-stroke-escape`.
 3. Enter `https://mnomansaqib.github.io/one-stroke-escape/privacy-policy.html` in **Play Console → App content → Privacy policy**.
 
@@ -109,7 +109,7 @@ See [AndroidManifest.xml](../android/AndroidManifest.xml):
 
 ## 5. Final Pre-Submission Checklist
 
-- [ ] Verify `tapandcodes@solutions.com` is an active, monitored inbox before publishing to Google Play.
+- [ ] Verify `mnomansaqibgaming144@gmail.com` is an active, monitored inbox before publishing to Google Play.
 - [ ] Replace `com.example.onestrokeescape` in `android/AndroidManifest.xml` and `android/assetlinks.json.template` with your real unique package name.
 - [ ] Generate and securely back up your release signing keystore (`.jks`) and build a signed `.aab` bundle (`targetSdkVersion` 35+).
 - [ ] Upload `play-store/icon-playstore-512.png` (512×512 opaque PNG) and `play-store/feature-graphic-1024x500.png` (1024×500 opaque PNG).
