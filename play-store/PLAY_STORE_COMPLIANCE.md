@@ -19,7 +19,7 @@ This guide documents every policy check, Android permission, Play Console form a
 | **Android 12+ Compliance** | `exported="true"` & `data_extraction_rules.xml` | **PASS** | Configured in `android/AndroidManifest.xml` and `android/res/xml/`. |
 | **Play Store Icon** | Full-bleed **opaque** 512×512 PNG (no transparent corners) | **PASS** | Ready at `play-store/icon-playstore-512.png`. |
 | **Feature Graphic** | Opaque 1024×500 PNG | **PASS** | Ready at `play-store/feature-graphic-1024x500.png`. |
-| **Privacy Policy** | In-app + standalone hostable page | **PASS** | In-app modal in Settings + standalone `privacy-policy.html` (replace yellow placeholders before hosting). |
+| **Privacy Policy** | In-app + standalone hostable page | **PASS** | In-app modal in Settings + standalone `privacy-policy.html` configured for Tap & Code Solutions. |
 | **Dangerous Permissions** | No camera, mic, location, storage, contacts, SMS, phone | **PASS** | Only normal permission `android.permission.VIBRATE` is used (no popup prompt). |
 | **Payments / Gambling** | No IAP, paywalls, loot boxes, or real-money mechanics | **PASS** | Hints are strictly free gameplay rewards. |
 | **Trademarks / Deceptive Claims** | Original name, art, audio, and code | **PASS** | Zero copied assets or competitor names. |
@@ -69,9 +69,9 @@ See [AndroidManifest.xml](../android/AndroidManifest.xml):
 - News, COVID-19, Government, Financial, Health → **No / Not applicable**.
 
 ### H. Privacy Policy URL
-1. Edit [privacy-policy.html](../privacy-policy.html) and replace `[REPLACE WITH YOUR DEVELOPER / STUDIO NAME]` and `[REPLACE WITH YOUR SUPPORT EMAIL]`.
-2. Host it at a public HTTPS URL (e.g., GitHub Pages or your website).
-3. Enter that exact URL in **Play Console → App content → Privacy policy**.
+1. Confirm `tapandcodes@solutions.com` in [privacy-policy.html](../privacy-policy.html) is a working inbox you monitor.
+2. Enable GitHub Pages on `https://github.com/MNomanSaqib/one-stroke-escape`.
+3. Enter `https://mnomansaqib.github.io/one-stroke-escape/privacy-policy.html` in **Play Console → App content → Privacy policy**.
 
 ---
 
@@ -109,7 +109,7 @@ See [AndroidManifest.xml](../android/AndroidManifest.xml):
 
 ## 5. Final Pre-Submission Checklist
 
-- [ ] Replace placeholders in `privacy-policy.html` and `terms-of-use.html`, then host over HTTPS.
+- [ ] Verify `tapandcodes@solutions.com` is an active, monitored inbox before publishing to Google Play.
 - [ ] Replace `com.example.onestrokeescape` in `android/AndroidManifest.xml` and `android/assetlinks.json.template` with your real unique package name.
 - [ ] Generate and securely back up your release signing keystore (`.jks`) and build a signed `.aab` bundle (`targetSdkVersion` 35+).
 - [ ] Upload `play-store/icon-playstore-512.png` (512×512 opaque PNG) and `play-store/feature-graphic-1024x500.png` (1024×500 opaque PNG).

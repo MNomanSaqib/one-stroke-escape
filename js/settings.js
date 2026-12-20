@@ -60,6 +60,8 @@
           'About',
           '<p><strong>ONE STROKE ESCAPE</strong> — Version 1.0.0</p>' +
             '<p><em>One Line. One Chance. Think Before You Draw.</em></p>' +
+            '<p>Developed by <strong>Tap &amp; Code Solutions</strong><br>' +
+            'Support: tapandcodes@solutions.com</p>' +
             '<p>300 deterministic, solver-verified logic puzzles across 5 Worlds, plus a local-date offline Daily Challenge.</p>' +
             '<p>Built with HTML5, CSS3, Vanilla JS, SVG, Canvas, and Web Audio API synthesis. Zero external assets or internet required.</p>'
         );

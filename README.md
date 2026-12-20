@@ -116,7 +116,7 @@ Before submitting to the Google Play Console, you still need to:
 - [ ] Generate and securely back up a production **release signing keystore** (`.jks`).
 - [ ] Build and sign the **Android App Bundle (`.aab`)** using TWA/Bubblewrap or Capacitor.
 - [ ] Configure `package name` (e.g., `com.yourstudio.onestrokeescape`), version code, and version name.
-- [ ] Host a public **Privacy Policy URL** (ready-to-host page: [privacy-policy.html](./privacy-policy.html); replace highlighted placeholders first).
+- [ ] Verify `tapandcodes@solutions.com` is an active inbox you monitor, then enable GitHub Pages and submit `https://mnomansaqib.github.io/one-stroke-escape/privacy-policy.html` in Play Console.
 - [ ] Review [play-store/PLAY_STORE_COMPLIANCE.md](./play-store/PLAY_STORE_COMPLIANCE.md) for exact Play Console Data Safety, IARC, Families Policy, Ads/AD_ID, and store listing answers.
 - [ ] Merge minimal permissions & security XML rules from `android/` (`VIBRATE` only, `AD_ID` removed, `cleartextTrafficPermitted="false"`, `backup_rules.xml`, `data_extraction_rules.xml`).
 - [ ] Prepare store listing assets: 512×512 **opaque** hi-res icon (ready at `play-store/icon-playstore-512.png`), 1024×500 feature graphic (ready at `play-store/feature-graphic-1024x500.png`), and portrait phone screenshots from the Android build.
